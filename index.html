@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>ResumeCoach · 简历教练</title>
+<link rel="stylesheet" href="coach.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<header>
+  <strong class="logo"><img src="mark.svg" alt="">简历教练</strong>
+  <span class="sep"></span>
+  <button data-act="rename" class="title"><span id="filename"></span><i data-lucide="pencil"></i></button>
+  <small id="saved" title="保存在这台设备的当前浏览器中"><i data-lucide="circle-check"></i><span>已自动保存</span></small>
+  <div class="space"></div>
+  <button class="btn guide-link" onclick="startGuide()"><i data-lucide="messages-square"></i>引导<span>写作</span></button>
+  <button id="undo" class="icon history" data-act="undo" title="撤销 (Ctrl+Z)"><i data-lucide="undo-2"></i></button>
+  <button id="redo" class="icon history" data-act="redo" title="重做 (Ctrl+Y)"><i data-lucide="redo-2"></i></button>
+  <span class="sep second"></span>
+  <button class="btn" data-act="import"><i data-lucide="upload"></i>导入<span>简历</span></button>
+  <button class="btn primary" data-act="export"><i data-lucide="download"></i>导出<span>简历</span><i data-lucide="chevron-down"></i></button>
+</header>
+<main>
+  <nav id="nav"></nav>
+  <aside id="panel"></aside>
+  <section id="canvas">
+    <div class="tools">
+      <strong><i data-lucide="eye"></i>实时预览</strong>
+      <span class="pages" id="pages"></span>
+      <div class="space"></div>
+      <button class="icon" data-act="minus" title="缩小"><i data-lucide="minus"></i></button>
+      <button id="scale" data-act="resetZoom" title="恢复 100%"></button>
+      <button class="icon" data-act="plus" title="放大"><i data-lucide="plus"></i></button>
+      <span class="sep"></span>
+      <button class="icon" data-act="fit" title="适应宽度"><i data-lucide="scan"></i></button>
+      <button class="icon" data-act="full" title="切换全屏预览 (Esc)"><i data-lucide="maximize-2"></i></button>
+    </div>
+    <div id="viewport"><div id="paper"></div></div>
+  </section>
+</main>
+<div id="coach" hidden></div>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<input hidden type="file" accept=".png,.jpg,.jpeg,.webp" id="photo">
+<input hidden type="file" accept=".docx,.doc,.wps,.pdf,.json,.txt" id="file">
+<script src="vendor/lucide.min.js"></script>
+<script src="vendor/fflate.js"></script>
+<script src="vendor/cfb.min.js"></script>
+<script src="portrait.js"></script>
+<script src="formats.js"></script>
+<script src="app.js"></script>
+<script src="coach.js"></script>
+</body>
+</html>
